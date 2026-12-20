@@ -1,0 +1,729 @@
+{
+  "checked_at": "2026-12-20T23:11:20.096148+09:00",
+  "url": "https://koreansumilim.github.io/etsy-profit-calculator/",
+  "passed": 119,
+  "failed": 0,
+  "total": 119,
+  "errors": {
+    "console": [],
+    "pageerror": [],
+    "failed": [],
+    "external": []
+  },
+  "results": [
+    {
+      "id": "static.root",
+      "name": "index.html served over HTTP 200 (text/html)",
+      "ok": true,
+      "detail": "200 text/html 45382b"
+    },
+    {
+      "id": "static.styles.css",
+      "name": "styles.css HTTP 200 (css)",
+      "ok": true,
+      "detail": "200 text/css 30012b"
+    },
+    {
+      "id": "static.app.js",
+      "name": "app.js HTTP 200 (javascript)",
+      "ok": true,
+      "detail": "200 text/javascript 29258b"
+    },
+    {
+      "id": "static.config.js",
+      "name": "config.js HTTP 200 (javascript)",
+      "ok": true,
+      "detail": "200 text/javascript 1662b"
+    },
+    {
+      "id": "static.robots.txt",
+      "name": "robots.txt HTTP 200 (text/plain)",
+      "ok": true,
+      "detail": "200 text/plain 100b"
+    },
+    {
+      "id": "static.sitemap.xml",
+      "name": "sitemap.xml HTTP 200 (xml)",
+      "ok": true,
+      "detail": "200 text/xml 298b"
+    },
+    {
+      "id": "static.nojekyll",
+      "name": ".nojekyll exists (empty)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.robots.useragent",
+      "name": "robots.txt allows all crawlers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.robots.sitemap",
+      "name": "robots.txt points at sitemap.xml",
+      "ok": true,
+      "detail": "User-agent: * | Allow: / |  | Sitemap: https://koreansumilim.github.io/etsy-profit-calculator/sitemap.xml"
+    },
+    {
+      "id": "seo.sitemap.valid",
+      "name": "sitemap.xml is valid XML with the deploy URL",
+      "ok": true,
+      "detail": "['https://koreansumilim.github.io/etsy-profit-calculator/']"
+    },
+    {
+      "id": "seo.lang",
+      "name": "html lang=\"en\"",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "id": "seo.title",
+      "name": "title mentions Etsy fee, profit and 2026",
+      "ok": true,
+      "detail": "Etsy Fee & Profit Calculator (2026) — Exact Fees, Margin & Target Price"
+    },
+    {
+      "id": "seo.description",
+      "name": "meta description present and relevant",
+      "ok": true,
+      "detail": "Free 2026 Etsy fee calculator: $0.20 listing, 6.5% transaction, payment processing by country and Offsite Ads. Get exact net profit, margin, break-even price and reverse target pricing."
+    },
+    {
+      "id": "seo.keywords",
+      "name": "meta keywords include etsy fee calculator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.robots",
+      "name": "meta robots \"index, follow\"",
+      "ok": true,
+      "detail": "index, follow"
+    },
+    {
+      "id": "seo.gsc",
+      "name": "google-site-verification meta tag present (GSC account tag)",
+      "ok": true,
+      "detail": "mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0"
+    },
+    {
+      "id": "seo.viewport",
+      "name": "viewport meta present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.canonical",
+      "name": "canonical == deploy URL",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/etsy-profit-calculator/"
+    },
+    {
+      "id": "seo.og",
+      "name": "OpenGraph url/image/title/description complete",
+      "ok": true,
+      "detail": "website https://koreansumilim.github.io/etsy-profit-calculator/ https://koreansumilim.github.io/etsy-profit-calculator/previews/og.png"
+    },
+    {
+      "id": "seo.twitter",
+      "name": "Twitter card summary_large_image + image",
+      "ok": true,
+      "detail": "summary_large_image"
+    },
+    {
+      "id": "seo.h1",
+      "name": "single H1 with core keyword",
+      "ok": true,
+      "detail": "Know your real Etsy profit before you list."
+    },
+    {
+      "id": "seo.faqpage",
+      "name": "JSON-LD FAQPage has 10 valid Q&A",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "id": "seo.faq.dom",
+      "name": "On-page FAQ has the same 10 questions as JSON-LD",
+      "ok": true,
+      "detail": "10 items"
+    },
+    {
+      "id": "seo.faq.match",
+      "name": "On-page FAQ answers match JSON-LD answers",
+      "ok": true,
+      "detail": "first mismatch: None"
+    },
+    {
+      "id": "seo.webapp",
+      "name": "JSON-LD WebApplication url/name/price",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/etsy-profit-calculator/ 0"
+    },
+    {
+      "id": "seo.config",
+      "name": "config.js siteUrl == deploy URL",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/etsy-profit-calculator/"
+    },
+    {
+      "id": "seo.updated",
+      "name": "page states the fee check date (December 20, 2026)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "math.evaluate",
+      "name": "Fee/profit engine matches Python Decimal model across 24 cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "math.default.values",
+      "name": "Default case: order $32.50, fees $3.5375, net $16.7625, margin 51.58%, break-even $9.48",
+      "ok": true,
+      "detail": "OT=32.5 fees=3.5375000000000005 net=16.7625 margin=51.57692307692307"
+    },
+    {
+      "id": "math.offsite.cap",
+      "name": "Offsite Ads 15% is capped at $100 per order (15% of $810 = $121.50 → $100)",
+      "ok": true,
+      "detail": "100"
+    },
+    {
+      "id": "math.loss",
+      "name": "Loss case yields negative net profit and negative margin",
+      "ok": true,
+      "detail": "net=-4.052499999999998 margin=-42.66"
+    },
+    {
+      "id": "math.breakeven",
+      "name": "Break-even price matches Python solver (8 states)",
+      "ok": true,
+      "detail": "default:9.48, offsite15:12.26, offsite12:11.62, discount20:11.85, listing_off:9.26, gift_wrap:6.98, uk:9.58, loss_costs:56.78"
+    },
+    {
+      "id": "math.breakeven.zero",
+      "name": "At the break-even price net profit is $0 (and negative one cent below)",
+      "ok": true,
+      "detail": "be=9.48 net=0.001900 net(-0.01)=-0.0071"
+    },
+    {
+      "id": "math.reverse",
+      "name": "Reverse target pricing matches Python solver & meets target (10 cases)",
+      "ok": true,
+      "detail": "profit10:20.53, profit0:9.48, profit25:37.11, profit15_uk:26.34, profit_offsite:28.15, profit_discount:25.66, margin35:18.3, margin20:13.45, margin50:26.74, margin_offsite:21.59"
+    },
+    {
+      "id": "math.reverse.unreachable",
+      "name": "Unreachable margin (95%, 100%, 0%) and negative profit return ok:false with a reason",
+      "ok": true,
+      "detail": "A 95.0% margin isn't achievable with these fees and costs. This setup can keep at most about 90.5%."
+    },
+    {
+      "id": "math.reverse.maxmargin",
+      "name": "Unreachable margin message reports the achievable maximum (~90.5%)",
+      "ok": true,
+      "detail": "A 95.0% margin isn't achievable with these fees and costs. This setup can keep at most about 90.5%."
+    },
+    {
+      "id": "dom.default.net",
+      "name": "Results net profit matches Python model",
+      "ok": true,
+      "detail": "dom=16.76 py=$16.76"
+    },
+    {
+      "id": "dom.default.fees",
+      "name": "DOM total Etsy fees matches Python model",
+      "ok": true,
+      "detail": "dom=3.54 py=$3.54"
+    },
+    {
+      "id": "dom.default.feespct",
+      "name": "DOM fees % matches Python model",
+      "ok": true,
+      "detail": "dom=10.88 py=10.88"
+    },
+    {
+      "id": "dom.default.margin",
+      "name": "DOM profit margin matches Python model",
+      "ok": true,
+      "detail": "dom=51.58 py=51.58"
+    },
+    {
+      "id": "dom.default.breakeven",
+      "name": "DOM break-even price matches Python model",
+      "ok": true,
+      "detail": "dom=9.48 py=9.48"
+    },
+    {
+      "id": "dom.default.legend",
+      "name": "Bar legend costs/fees match Python model",
+      "ok": true,
+      "detail": "12.20 / 3.54"
+    },
+    {
+      "id": "dom.default.bar",
+      "name": "Stacked bar widths sum to 100%",
+      "ok": true,
+      "detail": "sum=100.00 [37.54, 10.88, 51.58, 0]"
+    },
+    {
+      "id": "dom.default.net",
+      "name": "Default: result shows $16.76 with data-value 16.76",
+      "ok": true,
+      "detail": "$16.76"
+    },
+    {
+      "id": "dom.default.badge",
+      "name": "Default: badge shows 51.6% margin",
+      "ok": true,
+      "detail": "51.6% margin"
+    },
+    {
+      "id": "dom.default.summary",
+      "name": "Default: summary mentions $32.50 order total, $3.54 fees, 51.6%",
+      "ok": true,
+      "detail": "On a $32.50 order total, Etsy keeps $3.54 (10.9%). After $12.20 of product, packing and postage, you keep 51.6%."
+    },
+    {
+      "id": "dom.default.breakeven.text",
+      "name": "Default: break-even price displays $9.48",
+      "ok": true,
+      "detail": "$9.48"
+    },
+    {
+      "id": "dom.default.fees.text",
+      "name": "Default: total fees displays $3.54 and 10.9% of order total",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.default.metric.margin",
+      "name": "Default: profit margin metric displays 51.6%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.default.table.keys",
+      "name": "Breakdown table lists every fee/cost line",
+      "ok": true,
+      "detail": "['item', 'shipping', 'order-total', 'transaction', 'processing', 'listing', 'total-fees', 'cogs', 'packaging', 'shipping-cost', 'total-costs', 'net']"
+    },
+    {
+      "id": "dom.default.table.txn",
+      "name": "Transaction fee row: −$2.11 (6.5%)",
+      "ok": true,
+      "detail": "{'th': 'Transaction fee (6.5%)', 'td': '−$2.11', 'val': '-2.11'}"
+    },
+    {
+      "id": "dom.default.table.proc",
+      "name": "Processing row: −$1.23 (3% + $0.25)",
+      "ok": true,
+      "detail": "{'th': 'Payment processing (3% + $0.25)', 'td': '−$1.23', 'val': '-1.23'}"
+    },
+    {
+      "id": "dom.default.table.listing",
+      "name": "Listing row: −$0.20 ($0.20 × 1)",
+      "ok": true,
+      "detail": "{'th': 'Listing fee ($0.20 × 1)', 'td': '−$0.20', 'val': '-0.20'}"
+    },
+    {
+      "id": "dom.default.table.net",
+      "name": "Net profit row: $16.76 with margin",
+      "ok": true,
+      "detail": "{'th': 'Net profit (51.6% margin)', 'td': '$16.76', 'val': '16.76'}"
+    },
+    {
+      "id": "dom.default.bar",
+      "name": "Bar segments: costs 37.54% + fees 10.88% + profit 51.58% (loss hidden)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.price",
+      "name": "Typing a new price ($50) recalculates net profit live",
+      "ok": true,
+      "detail": "$36.67"
+    },
+    {
+      "id": "dom.discount",
+      "name": "20% discount shows discount row and recalculates",
+      "ok": true,
+      "detail": "{'th': 'Discount (20.0%)', 'td': '−$10.00', 'val': '-10.00'} net=$27.62"
+    },
+    {
+      "id": "dom.preset.uk",
+      "name": "UK preset (4% + £0.20) updates fee row and hint",
+      "ok": true,
+      "detail": "Payment processing (4% + £0.20)"
+    },
+    {
+      "id": "dom.preset.uk.select",
+      "name": "Processing select shows the United Kingdom option as selected",
+      "ok": true,
+      "detail": "United Kingdom — 4% + £0.20"
+    },
+    {
+      "id": "dom.preset.other",
+      "name": "South Korea / Other preset (6.5% + $0.30) applies",
+      "ok": true,
+      "detail": "Payment processing (6.5% + $0.30)"
+    },
+    {
+      "id": "dom.preset.custom.show",
+      "name": "Custom preset reveals rate & flat-fee inputs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.preset.custom.apply",
+      "name": "Custom 2% + $1.00 applied to processing fee",
+      "ok": true,
+      "detail": "Payment processing (2% + $1.00)"
+    },
+    {
+      "id": "dom.preset.us",
+      "name": "Back to US preset hides custom fields",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.offsite.15",
+      "name": "Offsite Ads 15% adds a fee row and lowers profit",
+      "ok": true,
+      "detail": "{'th': 'Offsite Ads (15%)', 'td': '−$8.18', 'val': '-8.18'} net=$28.50"
+    },
+    {
+      "id": "dom.offsite.cap",
+      "name": "Large order: Offsite Ads row shows capped at $100 and −$100.00",
+      "ok": true,
+      "detail": "{'th': 'Offsite Ads (15%, capped at $100)', 'td': '−$100.00', 'val': '-100.00'}"
+    },
+    {
+      "id": "dom.offsite.12",
+      "name": "Offsite Ads 12% (≥$10K/yr) applies 12% (still capped here)",
+      "ok": true,
+      "detail": "Offsite Ads (12%)"
+    },
+    {
+      "id": "dom.listing.off",
+      "name": "Unticking listing fee removes the row and adds $0.20 back",
+      "ok": true,
+      "detail": "$16.96"
+    },
+    {
+      "id": "dom.listing.units",
+      "name": "Listings charged ×3 → listing fee $0.60 (multi-quantity renewal)",
+      "ok": true,
+      "detail": "{'th': 'Listing fee ($0.20 × 3)', 'td': '−$0.60', 'val': '-0.60'}"
+    },
+    {
+      "id": "dom.giftwrap",
+      "name": "Gift wrap charged is added to the order total and transaction fee",
+      "ok": true,
+      "detail": "{'th': 'Order total', 'td': '$35.00', 'val': '35.00'}"
+    },
+    {
+      "id": "dom.loss",
+      "name": "Loss state: negative net profit, rose loss styling, shortfall legend shown",
+      "ok": true,
+      "detail": "−$1.44"
+    },
+    {
+      "id": "dom.loss.bar",
+      "name": "Loss bar: costs + fees segment widths sum to 100%",
+      "ok": true,
+      "detail": "100.0"
+    },
+    {
+      "id": "dom.reset",
+      "name": "Reset restores the default example ($16.76, $9.48 break-even)",
+      "ok": true,
+      "detail": "$16.76"
+    },
+    {
+      "id": "dom.copy",
+      "name": "Copy summary puts the profit summary on the clipboard",
+      "ok": true,
+      "detail": "Etsy profit check — Maker's Ledger | Selling price: $28.00 · Shipping charged: $4.50 | Order total: $32.50 | Etsy fees: $3.54 (10.9%) — transaction $2.11, processing $1.23, Offsite Ads $0.00, listing "
+    },
+    {
+      "id": "rev.mode.ui",
+      "name": "Mode switch shows reverse panel and hides profit panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "rev.kicker",
+      "name": "Reverse mode changes result labels",
+      "ok": true,
+      "detail": "REVERSE TARGET PRICE · PER SALE"
+    },
+    {
+      "id": "rev.profit10",
+      "name": "Target $10 net profit → recommended listing price $20.53",
+      "ok": true,
+      "detail": "$20.53"
+    },
+    {
+      "id": "rev.profit10.fees",
+      "name": "DOM total Etsy fees matches Python model",
+      "ok": true,
+      "detail": "dom=2.83 py=$2.83"
+    },
+    {
+      "id": "rev.profit10.feespct",
+      "name": "DOM fees % matches Python model",
+      "ok": true,
+      "detail": "dom=11.30 py=11.3"
+    },
+    {
+      "id": "rev.profit10.margin",
+      "name": "DOM profit margin matches Python model",
+      "ok": true,
+      "detail": "dom=39.96 py=39.96"
+    },
+    {
+      "id": "rev.profit10.breakeven",
+      "name": "DOM break-even price matches Python model",
+      "ok": true,
+      "detail": "dom=9.48 py=9.48"
+    },
+    {
+      "id": "rev.profit10.legend",
+      "name": "Bar legend costs/fees match Python model",
+      "ok": true,
+      "detail": "12.20 / 2.83"
+    },
+    {
+      "id": "rev.profit10.bar",
+      "name": "Stacked bar widths sum to 100%",
+      "ok": true,
+      "detail": "sum=100.00 [48.74, 11.3, 39.96, 0]"
+    },
+    {
+      "id": "rev.profit10.net",
+      "name": "At the recommended price the net profit equals the $10 target (metric shows $10.00)",
+      "ok": true,
+      "detail": "$10.00"
+    },
+    {
+      "id": "rev.targettype.ui",
+      "name": "Choosing Profit margin changes the label, affix and hint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "rev.margin35",
+      "name": "Target 35% margin → recommended listing price $18.30",
+      "ok": true,
+      "detail": "$18.30"
+    },
+    {
+      "id": "rev.margin35.margin",
+      "name": "At the recommended price the margin just clears the 35% target",
+      "ok": true,
+      "detail": "margin=35.018%"
+    },
+    {
+      "id": "rev.margin35.domMargin",
+      "name": "Margin metric shows 35.0%",
+      "ok": true,
+      "detail": "35.0%"
+    },
+    {
+      "id": "rev.discount",
+      "name": "With 20% discount the recommended listing price rises and summary mentions the discount",
+      "ok": true,
+      "detail": "22.87"
+    },
+    {
+      "id": "rev.unreachable",
+      "name": "Unreachable 95% margin shows — , 'Target unreachable' and the max-margin explanation",
+      "ok": true,
+      "detail": "A 95.0% margin isn't achievable with these fees and costs. This setup can keep at most about 90.5%."
+    },
+    {
+      "id": "rev.unreachable.badge",
+      "name": "Badge styled as loss and big number is rose",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "rev.back",
+      "name": "Switching back to Profit mode restores the profit calculation ($16.76)",
+      "ok": true,
+      "detail": "$16.76"
+    },
+    {
+      "id": "banner.visible",
+      "name": "ListingPull banner is active and visible below the result card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "banner.title",
+      "name": "Banner asks the pricing/competitor-research hook question",
+      "ok": true,
+      "detail": "Spying on top Etsy competitors before setting your price?"
+    },
+    {
+      "id": "banner.desc",
+      "name": "Banner copy matches the brief verbatim",
+      "ok": true,
+      "detail": "Extract all 13 hidden SEO tags, product MP4 videos, HD photos & 1–3★ review pain-points to Excel (.xlsx) in 1 click — $9.99 once, no $29/mo subscription."
+    },
+    {
+      "id": "banner.badge",
+      "name": "Banner names ListingPull v2.0",
+      "ok": true,
+      "detail": "Seller research · ListingPull v2.0"
+    },
+    {
+      "id": "banner.cta",
+      "name": "CTA label 'Get ListingPull Pro ($9.99)' → Gumroad, new tab, noopener sponsored",
+      "ok": true,
+      "detail": "Get ListingPull Pro ($9.99) | https://standby76.gumroad.com/l/listingpull-pro | noopener sponsored"
+    },
+    {
+      "id": "banner.price",
+      "name": "Price stamp shows $9.99 once",
+      "ok": true,
+      "detail": "$9.99 once"
+    },
+    {
+      "id": "banner.chips",
+      "name": "Feature chips list the 5 claims",
+      "ok": true,
+      "detail": "['13 hidden SEO tags', 'MP4 videos', 'HD photos', '1–3★ review pain-points', 'Excel (.xlsx)']"
+    },
+    {
+      "id": "banner.cws.pending",
+      "name": "Chrome Web Store note says Seoul Local Lab listing is in review (no dead link yet)",
+      "ok": true,
+      "detail": "Chrome Web Store listing (Seoul Local Lab) is in review — the link will appear here as soon as it goes live."
+    },
+    {
+      "id": "banner.note",
+      "name": "Note states one-time payment, lifetime license, local processing",
+      "ok": true,
+      "detail": "One-time payment · Lifetime license · Works on Etsy & Shopify listings · 100% local in your browser"
+    },
+    {
+      "id": "banner.cws.live",
+      "name": "When the CWS listing goes live, a Seoul Local Lab link renders",
+      "ok": true,
+      "detail": "{'href': 'https://chromewebstore.google.com/detail/jgbldlbfefhgninaphkdkghalpfinbem', 'text': 'Seoul Local Lab · ListingPull on the Chrome Web Store →', 'rel': 'noopener'}"
+    },
+    {
+      "id": "banner.disabled",
+      "name": "enabled:false hides the banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "banner.restore",
+      "name": "Reload restores active banner and default result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.desktop",
+      "name": "Desktop 1280: no horizontal scroll and no overflowing elements",
+      "ok": true,
+      "detail": "{'sw': 1280, 'bw': 1280, 'win': 1280, 'offenders': []}"
+    },
+    {
+      "id": "layout.desktop.columns",
+      "name": "Desktop: form left, result + banner stacked in the right column; banner sits directly below result card",
+      "ok": true,
+      "detail": "{'formRight': 640, 'resultLeft': 662, 'resultBottom': 485, 'bannerTop': 503, 'sameCol': True}"
+    },
+    {
+      "id": "layout.desktop.faq",
+      "name": "Desktop: FAQ expanded — still no overflow",
+      "ok": true,
+      "detail": "1280"
+    },
+    {
+      "id": "layout.mobile",
+      "name": "Mobile 390: no horizontal scroll and no overflowing elements (default)",
+      "ok": true,
+      "detail": "{'sw': 390, 'bw': 390, 'win': 390, 'offenders': []}"
+    },
+    {
+      "id": "layout.mobile.order",
+      "name": "Mobile: form → result card → seller banner stacked in order",
+      "ok": true,
+      "detail": "{'formBottom': 2604, 'resultTop': 2626, 'resultBottom': 3696, 'bannerTop': 3714}"
+    },
+    {
+      "id": "layout.mobile.reverse",
+      "name": "Mobile 390: reverse mode has no overflow",
+      "ok": true,
+      "detail": "390"
+    },
+    {
+      "id": "layout.mobile.reverse.price",
+      "name": "Mobile reverse result still shows $20.53",
+      "ok": true,
+      "detail": "$20.53"
+    },
+    {
+      "id": "layout.mobile.faq",
+      "name": "Mobile 390: FAQ expanded — no overflow",
+      "ok": true,
+      "detail": "390"
+    },
+    {
+      "id": "layout.mobile.targets",
+      "name": "Mobile: key controls are at least 40px tall",
+      "ok": true,
+      "detail": "[['#mode-profit', 69], ['#mode-reverse', 69], ['#reset-btn', 40], ['#copy-btn', 40], ['#listingpull-cta', 50], ['#processing-select', 48], ['#offsite-select', 48]]"
+    },
+    {
+      "id": "layout.banner.after.result",
+      "name": "Seller banner is the element directly below the result card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "preview.og",
+      "name": "previews/og.png generated at 1200×630",
+      "ok": true,
+      "detail": "(1200, 630) 149299b"
+    },
+    {
+      "id": "stability.console",
+      "name": "0 console errors (desktop + mobile)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "stability.pageerror",
+      "name": "0 uncaught page errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "stability.failed",
+      "name": "0 failed resource requests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "stability.external",
+      "name": "0 external network requests (100% self-contained)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "preview.files",
+      "name": "All preview screenshots saved",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

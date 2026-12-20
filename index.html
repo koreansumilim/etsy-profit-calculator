@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Etsy Fee &amp; Profit Calculator (2026) — Exact Fees, Margin &amp; Target Price</title>
+  <meta name="description" content="Free 2026 Etsy fee calculator: $0.20 listing, 6.5% transaction, payment processing by country and Offsite Ads. Get exact net profit, margin, break-even price and reverse target pricing.">
+  <meta name="keywords" content="etsy fee calculator, etsy profit calculator, etsy fees 2026, etsy transaction fee 6.5%, etsy listing fee $0.20, etsy payment processing fee, etsy offsite ads fee, etsy profit margin calculator, etsy pricing calculator, etsy break even price, reverse price calculator etsy">
+  <meta name="author" content="Maker's Ledger · Etsy Fee Calculator">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/etsy-profit-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maker's Ledger — Etsy Fee &amp; Profit Calculator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Etsy Fee &amp; Profit Calculator (2026) — Exact Fees, Margin &amp; Target Price">
+  <meta property="og:description" content="Add up Etsy's $0.20 listing fee, 6.5% transaction fee, payment processing and Offsite Ads — then see your real net profit, margin, break-even price, or reverse-price your target profit.">
+  <meta property="og:url" content="https://koreansumilim.github.io/etsy-profit-calculator/">
+  <meta property="og:image" content="https://koreansumilim.github.io/etsy-profit-calculator/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Etsy Fee &amp; Profit Calculator — real net profit, margin, break-even price and reverse target pricing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Etsy Fee &amp; Profit Calculator (2026)">
+  <meta name="twitter:description" content="Exact 2026 Etsy fees, real net profit, margin, break-even price and reverse target pricing — free, no sign-up.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/etsy-profit-calculator/previews/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C85A32'/%3E%3Cpath d='M18 16h22l10 10v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4Z' fill='%23FAF7F2'/%3E%3Ccircle cx='22' cy='22' r='2.6' fill='%23C85A32'/%3E%3Ccircle cx='36' cy='30' r='4' fill='none' stroke='%23C85A32' stroke-width='3'/%3E%3Cpath d='M24 45l16-22' stroke='%23C85A32' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does Etsy charge in fees in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every Etsy sale usually carries three core fees: a $0.20 listing fee, a 6.5% transaction fee on the order total (item price plus shipping and gift wrap), and an Etsy Payments processing fee that depends on the country of your bank account — 3% + $0.25 in the US, 4% + £0.20 in the UK, 6.5% + $0.30 in South Korea, for example. Orders attributed to Offsite Ads also pay 15% (12% once your shop has made $10,000 in the past 365 days), capped at $100 per order."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Etsy's 6.5% transaction fee apply to?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Etsy charges the 6.5% transaction fee on the total order amount in your listing currency, including shipping and gift wrap whenever the buyer pays for them. A discount lowers the item price first, so the fee is calculated on the discounted order total. The transaction fee is separate from, and charged on top of, the Etsy Payments processing fee."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the Etsy Payments processing fees by country in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Etsy Payments processing fees follow the country of your bank account, not the buyer's location: the United States is 3% + $0.25, the United Kingdom 4% + £0.20, Canada 3% + C$0.25 for domestic and US orders (4% + C$0.25 for international orders), most EU countries 4% + €0.30, Australia 3% + A$0.25 domestic (4% international), Japan 6% + $0.30 and South Korea 6.5% + $0.30. Rates are per order and include a small flat fee. Verify your current rate on Etsy's Payments Policy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the Offsite Ads fee work and is it capped?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If a buyer clicks an Etsy Offsite Ad and purchases from your shop within 30 days, Etsy charges an advertising fee on that order total: 15% for shops that have made less than $10,000 in any consecutive 365-day period (these shops can opt out), or 12% once a shop has made $10,000 or more (participation then becomes mandatory). The Offsite Ads fee never exceeds $100 for a single order."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate my Etsy profit margin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Profit margin = (order total − Etsy fees − product cost − packaging − actual shipping) ÷ order total × 100. In this calculator the order total is the discounted item price plus shipping charged to the buyer plus gift wrap. Example: a $32.50 order with $3.54 in Etsy fees and $12.20 of costs leaves $16.76 net profit, a 51.6% margin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is my Etsy break-even price?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your break-even price is the lowest listing price at which net profit is exactly $0 after the listing fee, transaction fee, payment processing, Offsite Ads (if any) and your own costs. Anything you charge above the break-even price adds to your profit. The calculator solves for it automatically and shows it beside your result."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I find the listing price that hits a target profit or margin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Switch to Reverse target price mode. Choose Target net profit ($) if you want to keep a specific dollar amount per sale, or Profit margin (%) if you want a percentage of the order total. Enter your costs and Etsy fee settings as usual, and the calculator solves for the listing price (before any discount) that reaches your target. If the target margin is higher than your fee rates allow, it tells you the maximum margin that is achievable."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Etsy charge a listing fee for every sale or extra quantity?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A listing fee of $0.20 is charged when you publish a listing and every four months when it auto-renews. When a listing sells and auto-renews, Etsy charges $0.20 again, and on a multi-quantity order it charges $0.20 for each additional quantity sold. Use the listing fee toggle and the listings charged field to include those renewals, or untick the toggle to leave listing fees out of the per-sale result."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include sales tax, VAT or regulatory operating fees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Sales tax that Etsy collects from buyers and remits on your behalf is a pass-through and is not counted as your revenue here, although Etsy's processing fee can be charged on the tax-inclusive amount. Some countries also charge a regulatory operating fee (for example the UK and Canada) or VAT on Etsy's fees. If one applies to your shop, use the Custom processing preset to add the extra percentage or fixed amount."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this Etsy fee calculator free, and how accurate is it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is completely free, requires no account, and every number stays in your browser. Fee rates were checked against Etsy's official Help Center and Payments Policy on December 20, 2026 (listing fee $0.20, transaction fee 6.5%, Offsite Ads 15% or 12% with a $100 cap, and processing rates by country). This is an independent tool, not affiliated with or endorsed by Etsy, Inc., and results are estimates — confirm your exact fees in Etsy Shop Manager."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Etsy Fee & Profit Calculator",
+    "url": "https://koreansumilim.github.io/etsy-profit-calculator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript",
+    "description": "Free 2026 Etsy fee, profit margin and reverse-pricing calculator: exact Etsy fees (listing, transaction, payment processing, Offsite Ads), net profit, profit margin, break-even price and the listing price needed to hit a target profit or margin.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Etsy fee breakdown: $0.20 listing fee, 6.5% transaction fee, Etsy Payments processing by country, Offsite Ads 15% / 12% with $100 cap",
+      "Net profit and profit margin per sale",
+      "Break-even listing price",
+      "Reverse target pricing from a net profit or margin target",
+      "Stacked cost / fee / profit breakdown bar"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+  <div class="topbar">
+    <span>2026 Etsy fee tables</span>
+    <span class="topbar-dot" aria-hidden="true">·</span>
+    <span>Updated December 20, 2026</span>
+    <span class="topbar-dot" aria-hidden="true">·</span>
+    <span>Free · No sign-up · 100% in your browser</span>
+  </div>
+
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Maker's Ledger — Etsy Fee and Profit Calculator home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M7 4h12l7 7v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z" fill="#FAF7F2"/>
+            <circle cx="9.5" cy="7.5" r="1.6" fill="#C85A32"/>
+            <circle cx="16" cy="13" r="2.6" stroke="#C85A32" stroke-width="2"/>
+            <path d="M11 21l10-13" stroke="#C85A32" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Maker's Ledger</strong>
+          <small>Etsy fee &amp; profit calculator</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#calculator">Calculator</a>
+        <a href="#fees">2026 fees</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============================== HERO ============================== -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Free Etsy seller tool · 2026 fee rates</p>
+          <h1 id="hero-title">Know your <em>real Etsy profit</em> before you list.</h1>
+          <p class="hero-lead">Add up the $0.20 listing fee, 6.5% transaction fee, payment processing and Offsite Ads — then see your true net profit, margin and break-even price. Or work backwards from the profit you want.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calculator">Calculate my profit</a>
+            <a class="btn btn-ghost" href="#fees">See the 2026 fee table</a>
+          </div>
+          <ul class="hero-stats" aria-label="Key 2026 Etsy fees">
+            <li><strong>$0.20</strong><span>listing fee</span></li>
+            <li><strong>6.5%</strong><span>transaction fee</span></li>
+            <li><strong>3% + $0.25</strong><span>US processing</span></li>
+            <li><strong>15% / 12%</strong><span>Offsite Ads, max $100</span></li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="Example payout at default settings">
+          <div class="hero-card-head">
+            <span class="hero-card-tag">Example payout</span>
+            <span class="hero-card-sub">standard US shop</span>
+          </div>
+          <dl class="hero-receipt">
+            <div><dt>Order total</dt><dd>$32.50</dd></div>
+            <div><dt>Etsy fees</dt><dd class="is-fee">−$3.54</dd></div>
+            <div><dt>Product, packing &amp; postage</dt><dd>−$12.20</dd></div>
+          </dl>
+          <div class="hero-card-bar" aria-hidden="true">
+            <span class="hb-costs" style="width:37.5%"></span>
+            <span class="hb-fees" style="width:10.9%"></span>
+            <span class="hb-profit" style="width:51.6%"></span>
+          </div>
+          <div class="hero-card-total">
+            <span>You keep</span>
+            <strong>$16.76</strong>
+            <em>51.6% margin</em>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ============================== CALCULATOR ============================== -->
+      <section id="calculator" class="calculator" aria-labelledby="calc-title">
+        <div class="section-head">
+          <p class="eyebrow">The calculator</p>
+          <h2 id="calc-title">Etsy fee, profit &amp; reverse-pricing calculator</h2>
+          <p class="section-sub">Every figure updates as you type. Nothing leaves your browser.</p>
+        </div>
+
+        <div class="calc-grid">
+          <!-- LEFT: FORM -->
+          <div class="form-card">
+            <div class="mode-switch" role="tablist" aria-label="Calculator mode">
+              <button type="button" id="mode-profit" class="mode-btn is-active" role="tab" aria-selected="true" aria-controls="panel-profit" data-mode="profit">
+                <span class="mode-num" aria-hidden="true">1</span>
+                <span class="mode-text"><strong>Profit &amp; margin</strong><small>Price → profit</small></span>
+              </button>
+              <button type="button" id="mode-reverse" class="mode-btn" role="tab" aria-selected="false" aria-controls="panel-reverse" data-mode="reverse" tabindex="-1">
+                <span class="mode-num" aria-hidden="true">2</span>
+                <span class="mode-text"><strong>Reverse target price</strong><small>Profit → price</small></span>
+              </button>
+            </div>
+
+            <!-- Mode 1 -->
+            <div id="panel-profit" class="mode-panel" role="tabpanel" aria-labelledby="mode-profit">
+              <div class="field">
+                <label for="price">Selling price <span class="label-note">(item price before discount)</span></label>
+                <div class="input-wrap">
+                  <span class="affix" aria-hidden="true">$</span>
+                  <input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="28.00" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 2 -->
+            <div id="panel-reverse" class="mode-panel" role="tabpanel" aria-labelledby="mode-reverse" hidden>
+              <fieldset class="target-type">
+                <legend>What are you targeting?</legend>
+                <label class="radio-chip">
+                  <input type="radio" name="target-type" id="target-type-profit" value="profit" checked />
+                  <span>Net profit <em>$</em></span>
+                </label>
+                <label class="radio-chip">
+                  <input type="radio" name="target-type" id="target-type-margin" value="margin" />
+                  <span>Profit margin <em>%</em></span>
+                </label>
+              </fieldset>
+              <div class="field">
+                <label for="target-value" id="target-value-label">Target net profit per sale</label>
+                <div class="input-wrap">
+                  <span class="affix" id="target-affix" aria-hidden="true">$</span>
+                  <input id="target-value" type="number" inputmode="decimal" min="0" step="0.1" value="10.00" autocomplete="off" />
+                </div>
+                <p class="hint" id="target-hint">We solve for the listing price that leaves this much profit after every Etsy fee and your costs.</p>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Order details</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="discount">Discount <span class="label-note">(% off item)</span></label>
+                  <div class="input-wrap">
+                    <input id="discount" type="number" inputmode="decimal" min="0" max="100" step="1" value="0" autocomplete="off" />
+                    <span class="affix suffix" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="shipping-charged">Shipping charged to buyer</label>
+                  <div class="input-wrap">
+                    <span class="affix" aria-hidden="true">$</span>
+                    <input id="shipping-charged" type="number" inputmode="decimal" min="0" step="0.01" value="4.50" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="gift-wrap">Gift wrap charged</label>
+                  <div class="input-wrap">
+                    <span class="affix" aria-hidden="true">$</span>
+                    <input id="gift-wrap" type="number" inputmode="decimal" min="0" step="0.01" value="0" autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Your costs</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cogs">Product cost (COGS)</label>
+                  <div class="input-wrap">
+                    <span class="affix" aria-hidden="true">$</span>
+                    <input id="cogs" type="number" inputmode="decimal" min="0" step="0.01" value="6.80" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="packaging">Packaging</label>
+                  <div class="input-wrap">
+                    <span class="affix" aria-hidden="true">$</span>
+                    <input id="packaging" type="number" inputmode="decimal" min="0" step="0.01" value="1.20" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="shipping-cost">Actual shipping label</label>
+                  <div class="input-wrap">
+                    <span class="affix" aria-hidden="true">$</span>
+                    <input id="shipping-cost" type="number" inputmode="decimal" min="0" step="0.01" value="4.20" autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Etsy fees</h3>
+              <p class="fee-flag"><span class="fee-flag-name">Transaction fee</span><strong>6.50%</strong> of the order total (item + shipping + gift wrap) — always applied.</p>
+
+              <div class="field">
+                <label for="processing-select">Payment processing fee <span class="label-note">(by shop bank country)</span></label>
+                <select id="processing-select" class="select">
+                  <option value="us" selected>United States — 3% + $0.25</option>
+                  <option value="uk">United Kingdom — 4% + £0.20</option>
+                  <option value="ca">Canada (US &amp; domestic orders) — 3% + C$0.25</option>
+                  <option value="eu">European Union — 4% + €0.30</option>
+                  <option value="au">Australia (domestic orders) — 3% + A$0.25</option>
+                  <option value="jp">Japan — 6% + $0.30</option>
+                  <option value="other">South Korea / Other — 6.5% + $0.30</option>
+                  <option value="custom">Custom rate…</option>
+                </select>
+                <p class="hint" id="processing-hint">US rate from Etsy's Payments Policy. Local flat fees (UK £0.20, EU €0.30…) are applied at face value in USD — pick Custom for an exact conversion.</p>
+              </div>
+
+              <div id="custom-processing" class="field-row" hidden>
+                <div class="field">
+                  <label for="processing-pct">Processing rate</label>
+                  <div class="input-wrap">
+                    <input id="processing-pct" type="number" inputmode="decimal" min="0" step="0.1" value="3" autocomplete="off" />
+                    <span class="affix suffix" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="processing-fixed">Flat fee per order</label>
+                  <div class="input-wrap">
+                    <span class="affix" aria-hidden="true">$</span>
+                    <input id="processing-fixed" type="number" inputmode="decimal" min="0" step="0.01" value="0.25" autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="offsite-select">Offsite Ads fee</label>
+                <select id="offsite-select" class="select">
+                  <option value="0" selected>None (0%) — not an Offsite Ad order</option>
+                  <option value="15">15% — shop under $10K / 365 days (optional)</option>
+                  <option value="12">12% — shop at $10K+ / 365 days (mandatory)</option>
+                </select>
+                <p class="hint">Charged only on orders attributed to an Etsy Offsite Ad. Etsy caps the fee at $100 per order.</p>
+              </div>
+
+              <div class="listing-row">
+                <label class="checkbox-label" for="listing-toggle">
+                  <input type="checkbox" id="listing-toggle" checked />
+                  <span>Include the <strong>$0.20</strong> listing fee</span>
+                </label>
+                <div class="field field-inline" id="listing-units-wrap">
+                  <label for="listing-units">Listings charged</label>
+                  <input id="listing-units" type="number" inputmode="numeric" min="1" max="20" step="1" value="1" autocomplete="off" />
+                </div>
+              </div>
+              <p class="hint">A listing costs $0.20 and lasts 4 months. Add 1 for each extra quantity sold in a multi-quantity order (auto-renew sold), or untick the box to leave listing fees out.</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="reset-btn" class="btn btn-ghost btn-small">Reset to example</button>
+              <button type="button" id="copy-btn" class="btn btn-ghost btn-small">Copy summary</button>
+            </div>
+            <p class="copy-note" id="copy-note" role="status" aria-live="polite" hidden>Copied to clipboard</p>
+          </div>
+
+          <!-- RIGHT: RESULT + SELLER RESEARCH BANNER -->
+          <div class="result-stack">
+            <section id="result-card" class="result-card" aria-labelledby="result-label">
+              <div class="result-top">
+                <p class="result-kicker" id="result-kicker">Profit &amp; margin · per sale</p>
+                <span class="result-badge" id="result-badge">51.6% margin</span>
+              </div>
+              <p class="result-label" id="result-label">Net profit per sale</p>
+              <p class="result-big" id="result-net" data-value="16.76" aria-live="polite">$16.76</p>
+              <p class="result-summary" id="result-summary">On a $32.50 order total, Etsy keeps $3.54 (10.9%). After $12.20 of product, packing and postage, you keep 51.6%.</p>
+
+              <div class="bar-wrap">
+                <div class="breakdown-bar" id="breakdown-bar" role="img" aria-label="Costs $12.20 (37.5%), Etsy fees $3.54 (10.9%), net profit $16.76 (51.6%)">
+                  <span class="bar-seg seg-costs" id="seg-costs" style="width:37.5%"></span>
+                  <span class="bar-seg seg-fees" id="seg-fees" style="width:10.9%"></span>
+                  <span class="bar-seg seg-profit" id="seg-profit" style="width:51.6%"></span>
+                  <span class="bar-seg seg-loss" id="seg-loss" hidden style="width:0%"></span>
+                </div>
+                <ul class="bar-legend">
+                  <li><span class="dot dot-costs" aria-hidden="true"></span><span class="legend-name">Product, packaging &amp; shipping</span><span class="legend-val"><strong id="legend-costs" data-value="12.20">$12.20</strong> · <span id="legend-costs-pct">37.5%</span></span></li>
+                  <li><span class="dot dot-fees" aria-hidden="true"></span><span class="legend-name">Etsy fees</span><span class="legend-val"><strong id="legend-fees" data-value="3.54">$3.54</strong> · <span id="legend-fees-pct">10.9%</span></span></li>
+                  <li id="legend-profit-row"><span class="dot dot-profit" aria-hidden="true"></span><span class="legend-name">Your net profit</span><span class="legend-val"><strong id="legend-profit" data-value="16.76">$16.76</strong> · <span id="legend-profit-pct">51.6%</span></span></li>
+                  <li id="legend-loss-row" hidden><span class="dot dot-loss" aria-hidden="true"></span><span class="legend-name">Shortfall (you lose money)</span><span class="legend-val"><strong id="legend-loss" data-value="0">$0.00</strong> · <span id="legend-loss-pct">0%</span></span></li>
+                </ul>
+                <p class="bar-caption" id="bar-caption" hidden></p>
+              </div>
+
+              <div class="metric-grid">
+                <div class="metric">
+                  <span class="metric-label">Total Etsy fees</span>
+                  <strong class="metric-value" id="metric-fees" data-value="3.54">$3.54</strong>
+                  <span class="metric-sub"><span id="metric-fees-pct" data-value="10.88">10.9%</span> of order total</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Net profit</span>
+                  <strong class="metric-value" id="metric-net" data-value="16.76">$16.76</strong>
+                  <span class="metric-sub">per sale</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Profit margin</span>
+                  <strong class="metric-value" id="metric-margin" data-value="51.58">51.6%</strong>
+                  <span class="metric-sub">of order total</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">Break-even price</span>
+                  <strong class="metric-value" id="metric-breakeven" data-value="9.48">$9.48</strong>
+                  <span class="metric-sub">listing price at $0 profit</span>
+                </div>
+              </div>
+
+              <div id="reverse-error" class="reverse-error" role="alert" hidden></div>
+
+              <details class="breakdown-details" id="breakdown-details" open>
+                <summary>Every fee, line by line</summary>
+                <table class="breakdown-table" id="breakdown-table">
+                  <caption class="sr-only">Per-sale Etsy fee and profit breakdown</caption>
+                  <tbody>
+                    <tr data-key="item"><th scope="row">Item price</th><td data-value="28.00">$28.00</td></tr>
+                    <tr data-key="shipping"><th scope="row">Shipping charged</th><td data-value="4.50">+$4.50</td></tr>
+                    <tr data-key="order-total" class="row-sub"><th scope="row">Order total</th><td data-value="32.50">$32.50</td></tr>
+                    <tr data-key="transaction"><th scope="row">Transaction fee (6.5%)</th><td data-value="-2.1125">−$2.11</td></tr>
+                    <tr data-key="processing"><th scope="row">Payment processing (3% + $0.25)</th><td data-value="-1.225">−$1.23</td></tr>
+                    <tr data-key="listing"><th scope="row">Listing fee ($0.20 × 1)</th><td data-value="-0.20">−$0.20</td></tr>
+                    <tr data-key="total-fees" class="row-sub"><th scope="row">Total Etsy fees</th><td data-value="-3.5375">−$3.54</td></tr>
+                    <tr data-key="cogs"><th scope="row">Product cost (COGS)</th><td data-value="-6.80">−$6.80</td></tr>
+                    <tr data-key="packaging"><th scope="row">Packaging</th><td data-value="-1.20">−$1.20</td></tr>
+                    <tr data-key="shipping-cost"><th scope="row">Actual shipping label</th><td data-value="-4.20">−$4.20</td></tr>
+                    <tr data-key="total-costs" class="row-sub"><th scope="row">Total costs</th><td data-value="-12.20">−$12.20</td></tr>
+                    <tr data-key="net" class="row-total"><th scope="row">Net profit</th><td data-value="16.7625">$16.76</td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </section>
+
+            <!-- Seller research banner (ListingPull Pro) -->
+            <aside id="listingpull-banner" class="promo-card" data-state="active" aria-label="ListingPull Pro — Etsy seller research tool">
+              <div class="promo-head">
+                <span class="promo-badge" id="listingpull-badge">Seller research · ListingPull v2.0</span>
+                <span class="promo-price" id="listingpull-price">$9.99 <small>once</small></span>
+              </div>
+              <h3 class="promo-title" id="listingpull-title">Spying on top Etsy competitors before setting your price?</h3>
+              <p class="promo-desc" id="listingpull-desc">Extract all 13 hidden SEO tags, product MP4 videos, HD photos &amp; 1–3★ review pain-points to Excel (.xlsx) in 1 click — $9.99 once, no $29/mo subscription.</p>
+              <ul class="promo-chips" id="listingpull-chips">
+                <li>13 hidden SEO tags</li>
+                <li>MP4 videos</li>
+                <li>HD photos</li>
+                <li>1–3★ review pain-points</li>
+                <li>Excel (.xlsx)</li>
+              </ul>
+              <a class="promo-cta" id="listingpull-cta" href="https://standby76.gumroad.com/l/listingpull-pro" target="_blank" rel="noopener sponsored">Get ListingPull Pro ($9.99) <span aria-hidden="true">→</span></a>
+              <p class="promo-note" id="listingpull-note">One-time payment · Lifetime license · Works on Etsy &amp; Shopify listings · 100% local in your browser</p>
+              <p class="promo-cws" id="listingpull-cws-note">Chrome Web Store listing (<strong>Seoul Local Lab</strong>) is in review — the link will appear here as soon as it goes live.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== 2026 FEE GUIDE ============================== -->
+      <section id="fees" class="guide-section" aria-labelledby="fees-title">
+        <div class="section-head">
+          <p class="eyebrow">2026 fee reference</p>
+          <h2 id="fees-title">What Etsy actually takes in 2026</h2>
+          <p class="section-sub">Four fees cover almost every Etsy sale. Here is how each one is calculated.</p>
+        </div>
+
+        <div class="fee-cards">
+          <article class="fee-card">
+            <span class="fee-card-icon" aria-hidden="true">🏷️</span>
+            <h3>Listing fee — <span>$0.20</span></h3>
+            <p>Charged every time you publish a listing. A listing lasts four months, then auto-renews for another $0.20. Auto-renew sold also adds $0.20 per extra quantity in a multi-quantity order.</p>
+          </article>
+          <article class="fee-card">
+            <span class="fee-card-icon" aria-hidden="true">🧾</span>
+            <h3>Transaction fee — <span>6.5%</span></h3>
+            <p>Charged on the whole order total in your listing currency: the item price (after any discount) plus shipping and gift wrap that the buyer pays.</p>
+          </article>
+          <article class="fee-card">
+            <span class="fee-card-icon" aria-hidden="true">💳</span>
+            <h3>Payment processing — <span>by country</span></h3>
+            <p>A percentage plus a flat fee per order, set by the country of your bank account. US 3% + $0.25 · UK 4% + £0.20 · Canada 3% + C$0.25 · most of the EU 4% + €0.30 · South Korea 6.5% + $0.30.</p>
+          </article>
+          <article class="fee-card">
+            <span class="fee-card-icon" aria-hidden="true">📣</span>
+            <h3>Offsite Ads — <span>15% / 12%</span></h3>
+            <p>Charged only when a buyer clicks an Etsy Offsite Ad and orders within 30 days: 15% under $10,000 of sales in the past 365 days (you can opt out) or 12% at $10,000+ (mandatory). Never more than $100 per order.</p>
+          </article>
+        </div>
+
+        <div class="table-card">
+          <h3 class="table-card-title">Etsy Payments processing fees by bank-account country</h3>
+          <div class="table-scroll">
+            <table class="country-table">
+              <thead>
+                <tr><th scope="col">Bank-account country</th><th scope="col">Processing fee per order</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">United States</th><td>3% + $0.25</td></tr>
+                <tr><th scope="row">United Kingdom</th><td>4% + £0.20</td></tr>
+                <tr><th scope="row">Canada — US &amp; domestic orders</th><td>3% + C$0.25</td></tr>
+                <tr><th scope="row">Canada — international orders</th><td>4% + C$0.25</td></tr>
+                <tr><th scope="row">European Union (most countries)</th><td>4% + €0.30</td></tr>
+                <tr><th scope="row">Australia — domestic orders</th><td>3% + A$0.25</td></tr>
+                <tr><th scope="row">Australia — international orders</th><td>4% + A$0.25</td></tr>
+                <tr><th scope="row">Japan</th><td>6% + $0.30</td></tr>
+                <tr><th scope="row">South Korea</th><td>6.5% + $0.30</td></tr>
+                <tr><th scope="row">Singapore</th><td>4.4% + S$0.35</td></tr>
+                <tr><th scope="row">Hong Kong</th><td>4.4% + HK$2.00</td></tr>
+                <tr><th scope="row">United Arab Emirates</th><td>6.5% + $0.30</td></tr>
+                <tr><th scope="row">New Zealand — domestic / international</th><td>3% + NZ$0.30 / 4% + NZ$0.30</td></tr>
+                <tr><th scope="row">Switzerland</th><td>4% + CHF 0.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Rates shown for the location of your bank account, not the buyer's country. A 2.5% currency-conversion fee applies when the listing currency differs from your payment-account currency. Some countries (such as the UK and Canada) also charge a regulatory operating fee that is not included in this table.</p>
+        </div>
+
+        <div class="method-card">
+          <h3>How this calculator does the math</h3>
+          <ul>
+            <li><strong>Order total</strong> = item price × (1 − discount %) + shipping charged + gift wrap.</li>
+            <li><strong>Transaction fee</strong> = 6.5% × order total.</li>
+            <li><strong>Processing fee</strong> = processing % × order total + flat fee.</li>
+            <li><strong>Offsite Ads fee</strong> = Offsite Ads % × order total, capped at $100 per order.</li>
+            <li><strong>Listing fee</strong> = $0.20 × listings charged (when the toggle is on).</li>
+            <li><strong>Net profit</strong> = order total − total Etsy fees − COGS − packaging − actual shipping label.</li>
+            <li><strong>Profit margin</strong> = net profit ÷ order total.</li>
+            <li><strong>Break-even price</strong> = the listing price at which net profit is exactly $0.</li>
+          </ul>
+          <p class="method-note">Assumptions: sales tax collected and remitted by Etsy is excluded from revenue and fees; VAT or regulatory operating fees on Etsy's own fees are not included (use Custom processing to add them); a single currency (USD) is used for display.</p>
+        </div>
+      </section>
+
+      <!-- ============================== FAQ ============================== -->
+      <section id="faq" class="faq-section" aria-labelledby="faq-title">
+        <div class="section-head">
+          <p class="eyebrow">Questions, answered</p>
+          <h2 id="faq-title">Etsy fees &amp; pricing FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How much does Etsy charge in fees in 2026?</summary>
+            <p>Every Etsy sale usually carries three core fees: a $0.20 listing fee, a 6.5% transaction fee on the order total (item price plus shipping and gift wrap), and an Etsy Payments processing fee that depends on the country of your bank account — 3% + $0.25 in the US, 4% + £0.20 in the UK, 6.5% + $0.30 in South Korea, for example. Orders attributed to Offsite Ads also pay 15% (12% once your shop has made $10,000 in the past 365 days), capped at $100 per order.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does Etsy's 6.5% transaction fee apply to?</summary>
+            <p>Etsy charges the 6.5% transaction fee on the total order amount in your listing currency, including shipping and gift wrap whenever the buyer pays for them. A discount lowers the item price first, so the fee is calculated on the discounted order total. The transaction fee is separate from, and charged on top of, the Etsy Payments processing fee.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What are the Etsy Payments processing fees by country in 2026?</summary>
+            <p>Etsy Payments processing fees follow the country of your bank account, not the buyer's location: the United States is 3% + $0.25, the United Kingdom 4% + £0.20, Canada 3% + C$0.25 for domestic and US orders (4% + C$0.25 for international orders), most EU countries 4% + €0.30, Australia 3% + A$0.25 domestic (4% international), Japan 6% + $0.30 and South Korea 6.5% + $0.30. Rates are per order and include a small flat fee. Verify your current rate on Etsy's Payments Policy.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the Offsite Ads fee work and is it capped?</summary>
+            <p>If a buyer clicks an Etsy Offsite Ad and purchases from your shop within 30 days, Etsy charges an advertising fee on that order total: 15% for shops that have made less than $10,000 in any consecutive 365-day period (these shops can opt out), or 12% once a shop has made $10,000 or more (participation then becomes mandatory). The Offsite Ads fee never exceeds $100 for a single order.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I calculate my Etsy profit margin?</summary>
+            <p>Profit margin = (order total − Etsy fees − product cost − packaging − actual shipping) ÷ order total × 100. In this calculator the order total is the discounted item price plus shipping charged to the buyer plus gift wrap. Example: a $32.50 order with $3.54 in Etsy fees and $12.20 of costs leaves $16.76 net profit, a 51.6% margin.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is my Etsy break-even price?</summary>
+            <p>Your break-even price is the lowest listing price at which net profit is exactly $0 after the listing fee, transaction fee, payment processing, Offsite Ads (if any) and your own costs. Anything you charge above the break-even price adds to your profit. The calculator solves for it automatically and shows it beside your result.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I find the listing price that hits a target profit or margin?</summary>
+            <p>Switch to Reverse target price mode. Choose Target net profit ($) if you want to keep a specific dollar amount per sale, or Profit margin (%) if you want a percentage of the order total. Enter your costs and Etsy fee settings as usual, and the calculator solves for the listing price (before any discount) that reaches your target. If the target margin is higher than your fee rates allow, it tells you the maximum margin that is achievable.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Etsy charge a listing fee for every sale or extra quantity?</summary>
+            <p>A listing fee of $0.20 is charged when you publish a listing and every four months when it auto-renews. When a listing sells and auto-renews, Etsy charges $0.20 again, and on a multi-quantity order it charges $0.20 for each additional quantity sold. Use the listing fee toggle and the listings charged field to include those renewals, or untick the toggle to leave listing fees out of the per-sale result.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does this calculator include sales tax, VAT or regulatory operating fees?</summary>
+            <p>No. Sales tax that Etsy collects from buyers and remits on your behalf is a pass-through and is not counted as your revenue here, although Etsy's processing fee can be charged on the tax-inclusive amount. Some countries also charge a regulatory operating fee (for example the UK and Canada) or VAT on Etsy's fees. If one applies to your shop, use the Custom processing preset to add the extra percentage or fixed amount.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is this Etsy fee calculator free, and how accurate is it?</summary>
+            <p>It is completely free, requires no account, and every number stays in your browser. Fee rates were checked against Etsy's official Help Center and Payments Policy on December 20, 2026 (listing fee $0.20, transaction fee 6.5%, Offsite Ads 15% or 12% with a $100 cap, and processing rates by country). This is an independent tool, not affiliated with or endorsed by Etsy, Inc., and results are estimates — confirm your exact fees in Etsy Shop Manager.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============================== SOURCES ============================== -->
+      <section id="sources" class="sources-section" aria-labelledby="sources-title">
+        <h2 id="sources-title">Official sources &amp; disclaimer</h2>
+        <ul class="sources-list">
+          <li><a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener">Etsy Help — What are the Fees and Taxes for Selling on Etsy?</a></li>
+          <li><a href="https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics" target="_blank" rel="noopener">Etsy Help — Etsy Fee Basics</a></li>
+          <li><a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" target="_blank" rel="noopener">Etsy Help — What are Payment Processing Fees for Selling on Etsy?</a></li>
+          <li><a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work" target="_blank" rel="noopener">Etsy Help — How Etsy's Offsite Ads Work</a></li>
+        </ul>
+        <p class="disclaimer">Fee rates checked on <strong>December 20, 2026</strong>. Maker's Ledger is an independent tool and is not affiliated with, endorsed by, or sponsored by Etsy, Inc. Etsy can change its fees at any time — confirm the exact rates for your shop in Etsy Shop Manager and Etsy's Fees &amp; Payments Policy before pricing. Calculator results are estimates, not financial or tax advice.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Maker's Ledger · Etsy Fee &amp; Profit Calculator · <a href="#top">Back to top</a></p>
+      <p class="footer-note">Free, no sign-up. Your inputs never leave this browser.</p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
