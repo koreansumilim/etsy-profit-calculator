@@ -1317,6 +1317,59 @@ input[type="number"] {
   line-height: 1.55;
 }
 
+/* ------------------------------ Editor's tip inset ---------------------- */
+
+.everbee-tip {
+  margin: 18px 0 0;
+  padding: 14px 16px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--cream-deep);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--terracotta);
+}
+.everbee-tip-line {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.everbee-tip-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--terracotta-line);
+  color: var(--terracotta-deep);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.everbee-tip-line a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--sage-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sage-mist);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.everbee-tip-line a:hover,
+.everbee-tip-line a:focus-visible {
+  color: var(--terracotta-deep);
+  text-decoration-color: var(--terracotta-line);
+}
+.everbee-tip-note {
+  margin: 6px 0 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 /* ------------------------------ FAQ ------------------------------------- */
 
 .faq-list {

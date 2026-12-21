@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-20T23:11:20.096148+09:00",
+  "checked_at": "2026-12-22T08:38:36.687054+09:00",
   "url": "https://koreansumilim.github.io/etsy-profit-calculator/",
-  "passed": 119,
+  "passed": 128,
   "failed": 0,
-  "total": 119,
+  "total": 128,
   "errors": {
     "console": [],
     "pageerror": [],
@@ -15,25 +15,25 @@
       "id": "static.root",
       "name": "index.html served over HTTP 200 (text/html)",
       "ok": true,
-      "detail": "200 text/html 45382b"
+      "detail": "200 text/html 46183b"
     },
     {
       "id": "static.styles.css",
       "name": "styles.css HTTP 200 (css)",
       "ok": true,
-      "detail": "200 text/css 30012b"
+      "detail": "200 text/css 31261b"
     },
     {
       "id": "static.app.js",
       "name": "app.js HTTP 200 (javascript)",
       "ok": true,
-      "detail": "200 text/javascript 29258b"
+      "detail": "200 text/javascript 30281b"
     },
     {
       "id": "static.config.js",
       "name": "config.js HTTP 200 (javascript)",
       "ok": true,
-      "detail": "200 text/javascript 1662b"
+      "detail": "200 text/javascript 2328b"
     },
     {
       "id": "static.robots.txt",
@@ -630,6 +630,54 @@
       "detail": ""
     },
     {
+      "id": "tip.config",
+      "name": "config.js everBeeTip: enabled, tracked, the issued Rewardful link, rel sponsored noopener",
+      "ok": true,
+      "detail": "{'enabled': True, 'tracked': True, 'url': 'https://www.everbee.io/?via=sumi', 'rel': 'sponsored noopener', 'tag': \"Editor's tip\", 'text': 'Wondering what top Etsy shops charge for similar items? EverBee shows real prices, sales estimates and keywords in your browser.', 'linkLabel': 'Try EverBee free →', 'disclosure': 'Affiliate link · we may earn a commission at no extra cost to you.'}"
+    },
+    {
+      "id": "tip.visible",
+      "name": "Editor's tip inset is active and visible in the 2026 fee guide",
+      "ok": true,
+      "detail": "active"
+    },
+    {
+      "id": "tip.placement",
+      "name": "Tip sits at the end of the #fees guide (after the fee cards, outside the method card) and the ListingPull banner is untouched",
+      "ok": true,
+      "detail": "{'inFees': True, 'afterFeeCards': True, 'afterMethodCard': True, 'outsideMethodCard': True, 'beforeFaq': True, 'bannerSibling': True}"
+    },
+    {
+      "id": "tip.copy",
+      "name": "Tip reads as an editor's note about competitor pricing, keywords and browser overlay",
+      "ok": true,
+      "detail": "Editor's tip | Wondering what top Etsy shops charge for similar items? EverBee shows real price"
+    },
+    {
+      "id": "tip.link",
+      "name": "CTA 'Try EverBee free →' → exact tracking link, new tab, rel=\"sponsored noopener\"",
+      "ok": true,
+      "detail": "Try EverBee free → | https://www.everbee.io/?via=sumi | sponsored noopener"
+    },
+    {
+      "id": "tip.disclosure",
+      "name": "Small grey affiliate disclosure right under the tip",
+      "ok": true,
+      "detail": "Affiliate link · we may earn a commission at no extra cost to you."
+    },
+    {
+      "id": "tip.textonly",
+      "name": "Tip introduces no external image or script (page stays self-contained)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "tip.toggle",
+      "name": "enabled:false hides the tip; enabled:true brings it back",
+      "ok": true,
+      "detail": "{'off': ['off', True, False], 'on': ['active', False, True]}"
+    },
+    {
       "id": "layout.desktop",
       "name": "Desktop 1280: no horizontal scroll and no overflowing elements",
       "ok": true,
@@ -639,7 +687,7 @@
       "id": "layout.desktop.columns",
       "name": "Desktop: form left, result + banner stacked in the right column; banner sits directly below result card",
       "ok": true,
-      "detail": "{'formRight': 640, 'resultLeft': 662, 'resultBottom': 485, 'bannerTop': 503, 'sameCol': True}"
+      "detail": "{'formRight': 640, 'resultLeft': 662, 'resultBottom': -1691, 'bannerTop': -1673, 'sameCol': True}"
     },
     {
       "id": "layout.desktop.faq",
@@ -652,6 +700,12 @@
       "name": "Mobile 390: no horizontal scroll and no overflowing elements (default)",
       "ok": true,
       "detail": "{'sw': 390, 'bw': 390, 'win': 390, 'offenders': []}"
+    },
+    {
+      "id": "layout.mobile.tip",
+      "name": "Mobile 390: Editor's tip visible, inside the viewport, link tappable",
+      "ok": true,
+      "detail": "{'visible': True, 'left': 14, 'right': 376, 'linkH': 29, 'win': 390}"
     },
     {
       "id": "layout.mobile.order",

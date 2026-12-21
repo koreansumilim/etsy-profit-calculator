@@ -500,6 +500,31 @@
     }
   }
 
+  /* ------------------------------ Editor's tip (EverBee) ------------------ */
+  function renderEverBeeTip() {
+    var cfg = (window.ETSY_CALC_CONFIG || {}).everBeeTip || {};
+    var tip = $('everbee-tip');
+    if (!tip) return;
+    if (cfg.enabled === false) {
+      tip.hidden = true;
+      tip.setAttribute('data-state', 'off');
+      return;
+    }
+    tip.hidden = false;
+    tip.setAttribute('data-state', 'active');
+    if (cfg.tag) setText('everbee-tip-tag', cfg.tag);
+    if (cfg.text) setText('everbee-tip-text', cfg.text);
+    if (cfg.disclosure) setText('everbee-tip-note', cfg.disclosure);
+    var link = $('everbee-tip-link');
+    if (link) {
+      if (cfg.url) link.href = cfg.url;
+      link.target = '_blank';
+      link.rel = cfg.rel || (cfg.tracked ? 'sponsored noopener' : 'noopener');
+      link.setAttribute('data-tracked', cfg.tracked ? 'true' : 'false');
+      link.textContent = cfg.linkLabel || 'Try EverBee free →';
+    }
+  }
+
   /* ------------------------------ Summary copy ---------------------------- */
   function buildSummary() {
     var last = window.__etsyLastState;
@@ -576,6 +601,7 @@
   /* ------------------------------ Init ------------------------------------ */
   function init() {
     renderBanner();
+    renderEverBeeTip();
 
     var modeBtns = [$('mode-profit'), $('mode-reverse')];
     modeBtns.forEach(function (btn) {
@@ -613,6 +639,7 @@
       readState: readState,
       render: render,
       renderBanner: renderBanner,
+      renderEverBeeTip: renderEverBeeTip,
       setMode: setMode,
       resetToDefaults: resetToDefaults,
       buildSummary: buildSummary

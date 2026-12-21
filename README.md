@@ -6,8 +6,8 @@ Free English web tool for Etsy sellers: exact 2026 Etsy fees, true net profit, p
 - **Live:** https://koreansumilim.github.io/etsy-profit-calculator/ (GitHub Pages · `main` / root)
 - **Repo:** `koreansumilim/etsy-profit-calculator` (Public)
 - **Fee rates checked:** 2026-12-20 against Etsy's official Help Center / Payments Policy
-- **Monetization slot:** `ListingPull Pro` ($9.99) seller-research banner directly below the result card → https://standby76.gumroad.com/l/listingpull-pro
-- **Status (2026-12-20):** local Playwright suite 119/119 passed · deployed · root portal + sitemap updated · Google Search Console property verified (HTML tag), sitemap submitted, indexing requested
+- **Monetization slots:** `ListingPull Pro` ($9.99) seller-research banner directly below the result card → https://standby76.gumroad.com/l/listingpull-pro · **plus a one-line "Editor's tip" inset at the end of the 2026 fee guide** → EverBee affiliate (Friends of EverBee, `https://www.everbee.io/?via=sumi`, 30% recurring for 12 months, joined 2026-12-22)
+- **Status (2026-12-22):** local Playwright suite 128/128 passed · EverBee tip added and redeployed · Google Search Console property verified (HTML tag), sitemap submitted, indexing requested (2026-12-20)
 
 ---
 
@@ -22,6 +22,7 @@ Free English web tool for Etsy sellers: exact 2026 Etsy fees, true net profit, p
 | **Visual breakdown bar** | Stacked bar: product + packaging + shipping (pale sage) · Etsy fees (terracotta) · net profit (deep sage); loss state switches to a shortfall caption |
 | **Extras** | Reset to example · Copy summary (clipboard) · live recalculation on every keystroke · keyboard-accessible mode tabs |
 | **Seller research banner** | `ListingPull Pro` ($9.99, Gumroad) — exact brief copy, CTA `Get ListingPull Pro ($9.99)`, 5 feature chips, Chrome Web Store (Seoul Local Lab) pending note that flips into a link when `config.js` → `listingPull.cws.live = true` |
+| **Editor's tip inset** | One small line at the end of the `#fees` guide: "Wondering what top Etsy shops charge for similar items? EverBee shows real prices, sales estimates and keywords in your browser." + `Try EverBee free →` (`rel="sponsored noopener"`) with an 11px grey "Affiliate link · we may earn a commission at no extra cost to you." caption. Text-only — no external image or script. `config.js` → `everBeeTip.enabled = false` hides it |
 | **SEO** | `<title>`, meta description/keywords, canonical, OpenGraph (1200×630 `previews/og.png`), Twitter card, JSON-LD `FAQPage` (10 Q&A matching the on-page FAQ) + `WebApplication`, `google-site-verification` meta tag, `robots.txt`, `sitemap.xml`, `.nojekyll` |
 | **Design** | Warm editorial Etsy-seller look: cream `#FAF7F2`, terracotta `#C85A32`, sage `#3D6B5E`, serif display + sans body, mobile-first (390px → 1280px) |
 
@@ -67,7 +68,7 @@ projects/etsy-profit-calculator/
 ├── index.html          page markup, SEO meta, JSON-LD FAQPage + WebApplication, FAQ, guide, sources
 ├── styles.css          warm editorial theme, mobile-first responsive
 ├── app.js              fee engine (window.EtsyCalc) + UI, banner renderer, copy summary
-├── config.js           siteUrl + ListingPull Pro banner config (edit this to change the banner)
+├── config.js           siteUrl + ListingPull Pro banner + EverBee tip config (edit this to change them)
 ├── robots.txt          allow all + sitemap URL
 ├── sitemap.xml         deploy URL
 ├── .nojekyll           GitHub Pages as-is
@@ -83,6 +84,15 @@ projects/etsy-profit-calculator/
 ```js
 window.ETSY_CALC_CONFIG = {
   siteUrl: 'https://koreansumilim.github.io/etsy-profit-calculator/',
+  everBeeTip: {
+    enabled: true,                 // false hides the tip
+    tracked: true,                 // true → rel="sponsored noopener"
+    url: 'https://www.everbee.io/?via=sumi',
+    rel: 'sponsored noopener',
+    text: 'Wondering what top Etsy shops charge for similar items? EverBee shows real prices, sales estimates and keywords in your browser.',
+    linkLabel: 'Try EverBee free →',
+    disclosure: 'Affiliate link · we may earn a commission at no extra cost to you.'
+  },
   listingPull: {
     enabled: true,                 // false hides the banner
     url: 'https://standby76.gumroad.com/l/listingpull-pro',
@@ -104,7 +114,7 @@ python3 -m http.server 8000        # → http://127.0.0.1:8000/
 python3 tests/verify.py            # → tests/report.json, previews/*.png
 ```
 
-The suite covers 119 checks: static/SEO/structured data, independent Python Decimal cross-check of the fee engine (24 fee cases + 8 break-even states + 10 reverse-pricing cases + unreachable edge cases), DOM E2E for every control, reverse mode, reset & clipboard summary, the ListingPull banner (active/live-CWS/disabled stubs), desktop 1280 + mobile 390 overflow checks, and 0 console/page errors or external requests.
+The suite covers 128 checks: static/SEO/structured data, independent Python Decimal cross-check of the fee engine (24 fee cases + 8 break-even states + 10 reverse-pricing cases + unreachable edge cases), DOM E2E for every control, reverse mode, reset & clipboard summary, the ListingPull banner (active/live-CWS/disabled stubs), the EverBee Editor's tip (config/placement/copy/link rel/disclosure/disabled toggle), desktop 1280 + mobile 390 overflow checks, and 0 console/page errors or external requests.
 
 ---
 

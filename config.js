@@ -4,7 +4,21 @@
    ========================================================================== */
 window.ETSY_CALC_CONFIG = {
   siteUrl: 'https://koreansumilim.github.io/etsy-profit-calculator/',
-  updated: '2026-12-20',
+  updated: '2026-12-22',
+
+  /* "Editor's tip" inset inside the 2026 fee guide — Friends of EverBee affiliate
+     (Rewardful, 30% recurring for 12 months, joined 2026-12-22). Text-only:
+     no external image or script, so the page stays 100% self-contained. */
+  everBeeTip: {
+    enabled: true,
+    tracked: true,
+    url: 'https://www.everbee.io/?via=sumi',
+    rel: 'sponsored noopener',
+    tag: "Editor's tip",
+    text: 'Wondering what top Etsy shops charge for similar items? EverBee shows real prices, sales estimates and keywords in your browser.',
+    linkLabel: 'Try EverBee free →',
+    disclosure: 'Affiliate link · we may earn a commission at no extra cost to you.'
+  },
 
   /* Seller-research banner shown directly below the result card */
   listingPull: {

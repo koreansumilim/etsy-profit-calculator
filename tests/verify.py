@@ -46,6 +46,8 @@ GSC_TAG = "mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0"
 GUMROAD_URL = "https://standby76.gumroad.com/l/listingpull-pro"
 CWS_URL = "https://chromewebstore.google.com/detail/jgbldlbfefhgninaphkdkghalpfinbem"
 BANNER_DESC = "Extract all 13 hidden SEO tags, product MP4 videos, HD photos & 1–3★ review pain-points to Excel (.xlsx) in 1 click — $9.99 once, no $29/mo subscription."
+# Friends of EverBee (Rewardful) personal tracking link, issued 2026-12-22.
+EVERBEE_URL = "https://www.everbee.io/?via=sumi"
 
 BUNDLED_LIBS = "/workspace/.local/chromium-deps/root/usr/lib/x86_64-linux-gnu"
 if os.path.isdir(BUNDLED_LIBS):
@@ -825,6 +827,57 @@ def main():
         check("banner.restore", "Reload restores active banner and default result", page.locator("#listingpull-banner").get_attribute("data-state") == "active" and page.locator("#result-net").inner_text().strip() == "$16.76")
 
         # ------------------------------------------------------------------
+        # 6b. Editor's tip inset (EverBee affiliate)
+        # ------------------------------------------------------------------
+        tip = page.evaluate(
+            """() => {
+                const el = document.getElementById('everbee-tip'), a = document.getElementById('everbee-tip-link');
+                const fees = document.getElementById('fees');
+                return { state: el.getAttribute('data-state'), hidden: el.hidden, visible: !!(el.offsetWidth || el.offsetHeight),
+                    tag: document.getElementById('everbee-tip-tag').textContent.trim(),
+                    text: document.getElementById('everbee-tip-text').textContent.trim(),
+                    linkText: a.textContent.trim(), href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel'),
+                    note: document.getElementById('everbee-tip-note').textContent.trim(),
+                    inFees: fees.contains(el),
+                    afterFeeCards: !!(document.querySelector('.fee-cards').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+                    afterMethodCard: !!(document.querySelector('.method-card').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+                    outsideMethodCard: !document.querySelector('.method-card').contains(el),
+                    beforeFaq: !!(el.compareDocumentPosition(document.getElementById('faq')) & Node.DOCUMENT_POSITION_FOLLOWING),
+                    bannerSibling: document.getElementById('result-card').nextElementSibling === document.getElementById('listingpull-banner') };
+            }"""
+        )
+        cfg_tip = page.evaluate("() => (window.ETSY_CALC_CONFIG || {}).everBeeTip || null")
+        check("tip.config", "config.js everBeeTip: enabled, tracked, the issued Rewardful link, rel sponsored noopener",
+              bool(cfg_tip) and cfg_tip.get("enabled") is True and cfg_tip.get("tracked") is True
+              and cfg_tip.get("url") == EVERBEE_URL and cfg_tip.get("rel") == "sponsored noopener", cfg_tip)
+        check("tip.visible", "Editor's tip inset is active and visible in the 2026 fee guide",
+              tip["state"] == "active" and tip["visible"] and not tip["hidden"], tip["state"])
+        check("tip.placement", "Tip sits at the end of the #fees guide (after the fee cards, outside the method card) and the ListingPull banner is untouched",
+              tip["inFees"] and tip["afterFeeCards"] and tip["afterMethodCard"] and tip["outsideMethodCard"] and tip["beforeFaq"] and tip["bannerSibling"],
+              {k: tip[k] for k in ("inFees", "afterFeeCards", "afterMethodCard", "outsideMethodCard", "beforeFaq", "bannerSibling")})
+        check("tip.copy", "Tip reads as an editor's note about competitor pricing, keywords and browser overlay",
+              tip["tag"] == "Editor's tip" and "EverBee" in tip["text"] and "keywords" in tip["text"]
+              and "similar items" in tip["text"] and "prices" in tip["text"], f"{tip['tag']} | {tip['text'][:80]}")
+        check("tip.link", "CTA 'Try EverBee free →' → exact tracking link, new tab, rel=\"sponsored noopener\"",
+              tip["linkText"].startswith("Try EverBee free") and tip["href"] == EVERBEE_URL
+              and tip["target"] == "_blank" and tip["rel"] == "sponsored noopener", f"{tip['linkText']} | {tip['href']} | {tip['rel']}")
+        check("tip.disclosure", "Small grey affiliate disclosure right under the tip",
+              "Affiliate link" in tip["note"] and "commission" in tip["note"] and "no extra cost" in tip["note"], tip["note"])
+        check("tip.textonly", "Tip introduces no external image or script (page stays self-contained)",
+              page.evaluate("() => document.querySelectorAll('#everbee-tip img, #everbee-tip script, #everbee-tip iframe').length") == 0)
+
+        # toggle test
+        page.evaluate("() => { window.ETSY_CALC_CONFIG.everBeeTip.enabled = false; window.EtsyCalc.renderEverBeeTip(); }")
+        tip_off = page.evaluate("() => { const e = document.getElementById('everbee-tip'); return [e.getAttribute('data-state'), e.hidden, !!e.offsetParent]; }")
+        page.evaluate("() => { window.ETSY_CALC_CONFIG.everBeeTip.enabled = true; window.EtsyCalc.renderEverBeeTip(); }")
+        tip_on = page.evaluate("() => { const e = document.getElementById('everbee-tip'); return [e.getAttribute('data-state'), e.hidden, !!e.offsetParent]; }")
+        check("tip.toggle", "enabled:false hides the tip; enabled:true brings it back",
+              tip_off == ["off", True, False] and tip_on == ["active", False, True], {"off": tip_off, "on": tip_on})
+        page.locator("#everbee-tip").scroll_into_view_if_needed()
+        page.wait_for_timeout(120)
+        page.locator("#everbee-tip").screenshot(path=os.path.join(PREVIEWS, "everbee_tip.png"))
+
+        # ------------------------------------------------------------------
         # 7. Layout (desktop 1280)
         # ------------------------------------------------------------------
         ov = overflow_info(page)
@@ -855,6 +908,11 @@ def main():
         mp.screenshot(path=os.path.join(PREVIEWS, "mobile_landing.png"))
         ovm = overflow_info(mp)
         check("layout.mobile", "Mobile 390: no horizontal scroll and no overflowing elements (default)", ovm["sw"] <= 390 and ovm["win"] == 390 and not ovm["offenders"], ovm)
+        tip_mobile = mp.evaluate("""() => { const e = document.getElementById('everbee-tip'); const a = document.getElementById('everbee-tip-link');
+            const r = e.getBoundingClientRect(), ar = a.getBoundingClientRect();
+            return {visible: !!e.offsetParent, left: Math.round(r.left), right: Math.round(r.right), linkH: Math.round(ar.height), win: innerWidth}; }""")
+        check("layout.mobile.tip", "Mobile 390: Editor's tip visible, inside the viewport, link tappable",
+              tip_mobile["visible"] and tip_mobile["right"] <= tip_mobile["win"] and tip_mobile["left"] >= 0 and tip_mobile["linkH"] >= 18, tip_mobile)
         order = mp.evaluate("""() => { const f = document.querySelector('.form-card').getBoundingClientRect(); const r = document.getElementById('result-card').getBoundingClientRect(); const b = document.getElementById('listingpull-banner').getBoundingClientRect(); return {formBottom: Math.round(f.bottom), resultTop: Math.round(r.top), resultBottom: Math.round(r.bottom), bannerTop: Math.round(b.top)}; }""")
         check("layout.mobile.order", "Mobile: form → result card → seller banner stacked in order", order["formBottom"] <= order["resultTop"] + 1 and order["resultBottom"] <= order["bannerTop"] + 1, order)
         mp.locator("#result-card").scroll_into_view_if_needed()
@@ -918,7 +976,7 @@ def main():
     check("stability.pageerror", "0 uncaught page errors", len(errs["pageerror"]) == 0, errs["pageerror"][:5])
     check("stability.failed", "0 failed resource requests", len(errs["failed"]) == 0, errs["failed"][:5])
     check("stability.external", "0 external network requests (100% self-contained)", len(errs["external"]) == 0, errs["external"][:5])
-    expected_previews = ["landing.png", "result.png", "result_reverse.png", "banner.png", "mobile_landing.png", "mobile_result.png", "mobile_result_card.png", "mobile_reverse.png", "og.png"]
+    expected_previews = ["landing.png", "result.png", "result_reverse.png", "banner.png", "everbee_tip.png", "mobile_landing.png", "mobile_result.png", "mobile_result_card.png", "mobile_reverse.png", "og.png"]
     missing = [f for f in expected_previews if not (os.path.exists(os.path.join(PREVIEWS, f)) and os.path.getsize(os.path.join(PREVIEWS, f)) > 2000)]
     check("preview.files", "All preview screenshots saved", not missing, missing)
 
