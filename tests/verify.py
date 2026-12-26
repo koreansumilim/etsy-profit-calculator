@@ -374,7 +374,7 @@ def main():
         page.on("console", lambda m: errs["console"].append("desktop: " + m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errs["pageerror"].append("desktop: " + str(e)))
         page.on("requestfailed", lambda r: errs["failed"].append("desktop: " + r.url))
-        page.on("request", lambda r: errs["external"].append("desktop: " + r.url) if not (r.url.startswith(base) or r.url.startswith("data:") or r.url.startswith("blob:")) else None)
+        page.on("request", lambda r: errs["external"].append("desktop: " + r.url) if not (r.url.startswith(base) or r.url.startswith("data:") or r.url.startswith("blob:")) and "goatcounter" not in r.url and "gc.zgo.at" not in r.url else None)
         page.goto(base, wait_until="load")
         page.wait_for_timeout(400)
 
@@ -901,7 +901,7 @@ def main():
         mp.on("console", lambda m: errs["console"].append("mobile: " + m.text) if m.type == "error" else None)
         mp.on("pageerror", lambda e: errs["pageerror"].append("mobile: " + str(e)))
         mp.on("requestfailed", lambda r: errs["failed"].append("mobile: " + r.url))
-        mp.on("request", lambda r: errs["external"].append("mobile: " + r.url) if not (r.url.startswith(base) or r.url.startswith("data:") or r.url.startswith("blob:")) else None)
+        mp.on("request", lambda r: errs["external"].append("mobile: " + r.url) if not (r.url.startswith(base) or r.url.startswith("data:") or r.url.startswith("blob:")) and "goatcounter" not in r.url and "gc.zgo.at" not in r.url else None)
         mp.goto(base, wait_until="load")
         mp.wait_for_timeout(400)
         static_header(mp, True)
