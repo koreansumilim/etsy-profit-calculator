@@ -18,8 +18,8 @@ What it does:
      - DOM E2E: live recalculation, preset/custom processing, Offsite Ads, listing
        toggle & units, discount, reverse mode (profit, margin, unreachable), reset,
        copy summary, breakdown bar, line-by-line table.
-     - Seller research banner: copy, CTA link/label/rel/target, CWS pending note,
-       live CWS stub, disabled stub.
+     - Seller research banner: copy, CTA link/label/rel/target, live CWS link
+       (Seoul Local Lab listing), pending stub, disabled stub.
      - Layout: desktop 1280 and mobile 390 — no horizontal overflow, no offenders.
      - Stability: 0 console errors, 0 page errors, 0 failed requests, 0 external requests.
   3) Saves screenshots to previews/ and previews/og.png (1200×630), writes tests/report.json.
@@ -809,14 +809,22 @@ def main():
               banner["ctaText"] == "Get ListingPull Pro ($9.99)" and banner["href"] == GUMROAD_URL and banner["target"] == "_blank" and banner["rel"] == "noopener sponsored", f"{banner['ctaText']} | {banner['href']} | {banner['rel']}")
         check("banner.price", "Price stamp shows $9.99 once", banner["price"] == "$9.99 once", banner["price"])
         check("banner.chips", "Feature chips list the 5 claims", banner["chips"] == ["13 hidden SEO tags", "MP4 videos", "HD photos", "1–3★ review pain-points", "Excel (.xlsx)"], banner["chips"])
-        check("banner.cws.pending", "Chrome Web Store note says Seoul Local Lab listing is in review (no dead link yet)",
-              "Seoul Local Lab" in banner["cws"] and "in review" in banner["cws"] and page.locator("#listingpull-cws-link").count() == 0, banner["cws"])
+        cfg_lp = page.evaluate("() => (window.ETSY_CALC_CONFIG || {}).listingPull || {}")
+        check("banner.cws.config", "config.js listingPull.cws.live is true with the published CWS URL",
+              (cfg_lp.get("cws") or {}).get("live") is True and (cfg_lp.get("cws") or {}).get("url") == CWS_URL, cfg_lp.get("cws"))
+        cws_live = page.evaluate("""() => { const a = document.getElementById('listingpull-cws-link'); return a ? {href: a.href, text: a.textContent.trim(), target: a.target, rel: a.rel} : null; }""")
+        check("banner.cws.live", "Chrome Web Store note renders the live Seoul Local Lab listing link (no 'in review' text)",
+              cws_live is not None and cws_live["href"] == CWS_URL and "Seoul Local Lab" in cws_live["text"]
+              and cws_live["target"] == "_blank" and "noopener" in cws_live["rel"]
+              and "in review" not in banner["cws"] and "Also on the Chrome Web Store" in banner["cws"], cws_live)
         check("banner.note", "Note states one-time payment, lifetime license, local processing", "One-time payment" in banner["note"] and "Lifetime license" in banner["note"], banner["note"])
 
-        # stub: CWS live -> secondary link appears
+        # stub: CWS not live -> pending note reappears with no link
+        page.evaluate("""() => { window.ETSY_CALC_CONFIG.listingPull.cws.live = false; window.EtsyCalc.renderBanner(); }""")
+        cws_pending = page.evaluate("""() => { const n = document.getElementById('listingpull-cws-note'); return {text: n.textContent.trim(), link: !!document.getElementById('listingpull-cws-link')}; }""")
+        check("banner.cws.pending", "When cws.live is false, the note falls back to the 'in review' text with no link",
+              "in review" in cws_pending["text"] and "Seoul Local Lab" in cws_pending["text"] and not cws_pending["link"], cws_pending)
         page.evaluate("""() => { window.ETSY_CALC_CONFIG.listingPull.cws.live = true; window.EtsyCalc.renderBanner(); }""")
-        cws_live = page.evaluate("""() => { const a = document.getElementById('listingpull-cws-link'); return a ? {href: a.href, text: a.textContent.trim(), rel: a.rel} : null; }""")
-        check("banner.cws.live", "When the CWS listing goes live, a Seoul Local Lab link renders", cws_live is not None and cws_live["href"] == CWS_URL and "Seoul Local Lab" in cws_live["text"], cws_live)
         # stub: banner disabled
         page.evaluate("""() => { window.ETSY_CALC_CONFIG.listingPull.enabled = false; window.EtsyCalc.renderBanner(); }""")
         check("banner.disabled", "enabled:false hides the banner", page.locator("#listingpull-banner").get_attribute("data-state") == "off" and not page.locator("#listingpull-banner").is_visible())

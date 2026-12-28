@@ -33,9 +33,9 @@ window.ETSY_CALC_CONFIG = {
     ctaLabel: 'Get ListingPull Pro ($9.99)',
     url: 'https://standby76.gumroad.com/l/listingpull-pro',
     note: 'One-time payment · Lifetime license · Works on Etsy & Shopify listings · 100% local in your browser',
-    /* Seoul Local Lab Chrome Web Store listing — flip live to true once it is approved */
+    /* Seoul Local Lab Chrome Web Store listing — approved & published (live since 2026-12-28) */
     cws: {
-      live: false,
+      live: true,
       name: 'Seoul Local Lab · ListingPull on the Chrome Web Store',
       url: 'https://chromewebstore.google.com/detail/jgbldlbfefhgninaphkdkghalpfinbem',
       pendingText: 'Chrome Web Store listing (Seoul Local Lab) is in review — the link will appear here as soon as it goes live.'
