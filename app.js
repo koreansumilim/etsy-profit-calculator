@@ -488,16 +488,18 @@
     if (cfg.url) cta.href = cfg.url;
     cta.target = '_blank';
     cta.rel = 'noopener sponsored';
+    cta.setAttribute('data-goatcounter-click', 'cta:etsy-profit-calculator:gumroad');
     cta.innerHTML = esc(cfg.ctaLabel || 'Get ListingPull Pro ($9.99)') + ' <span aria-hidden="true">→</span>';
 
     var cwsEl = $('listingpull-cws-note');
     var cws = cfg.cws || {};
     if (cws.live && cws.url) {
       cwsEl.innerHTML = 'Also on the Chrome Web Store: <a id="listingpull-cws-link" href="' + esc(cws.url) +
-        '" target="_blank" rel="noopener">' + esc(cws.name || 'Seoul Local Lab · ListingPull') + ' →</a>';
+        '" target="_blank" rel="noopener" data-goatcounter-click="cta:etsy-profit-calculator:cws">' + esc(cws.name || 'Seoul Local Lab · ListingPull') + ' →</a>';
     } else {
       cwsEl.innerHTML = esc(cws.pendingText || 'Chrome Web Store listing (Seoul Local Lab) is in review — the link will appear here as soon as it goes live.');
     }
+    if (window.goatcounter && typeof window.goatcounter.bind_events === 'function') window.goatcounter.bind_events();
   }
 
   /* ------------------------------ Editor's tip (EverBee) ------------------ */

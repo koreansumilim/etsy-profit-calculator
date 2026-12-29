@@ -43,8 +43,8 @@ PREVIEWS = os.path.join(ROOT, "previews")
 REPORT_PATH = os.path.join(HERE, "report.json")
 DEPLOY_URL = "https://koreansumilim.github.io/etsy-profit-calculator/"
 GSC_TAG = "mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0"
-GUMROAD_URL = "https://standby76.gumroad.com/l/listingpull-pro"
-CWS_URL = "https://chromewebstore.google.com/detail/jgbldlbfefhgninaphkdkghalpfinbem"
+GUMROAD_URL = "https://standby76.gumroad.com/l/listingpull-pro?utm_source=etsy-profit-calculator"
+CWS_URL = "https://chromewebstore.google.com/detail/jgbldlbfefhgninaphkdkghalpfinbem?utm_source=etsy-profit-calculator"
 BANNER_DESC = "Extract all 13 hidden SEO tags, product MP4 videos, HD photos & 1–3★ review pain-points to Excel (.xlsx) in 1 click — $9.99 once, no $29/mo subscription."
 # Friends of EverBee (Rewardful) personal tracking link, issued 2026-12-22.
 EVERBEE_URL = "https://www.everbee.io/?via=sumi"
@@ -794,7 +794,7 @@ def main():
                     title: document.getElementById('listingpull-title').textContent.trim(),
                     desc: document.getElementById('listingpull-desc').textContent.trim(),
                     badge: document.getElementById('listingpull-badge').textContent.trim(),
-                    ctaText: cta.textContent.replace('→','').trim(), href: cta.getAttribute('href'), target: cta.getAttribute('target'), rel: cta.getAttribute('rel'),
+                    ctaText: cta.textContent.replace('→','').trim(), href: cta.getAttribute('href'), target: cta.getAttribute('target'), rel: cta.getAttribute('rel'), click: cta.getAttribute('data-goatcounter-click'),
                     chips: [...document.querySelectorAll('#listingpull-chips li')].map(li => li.textContent.trim()),
                     cws: document.getElementById('listingpull-cws-note').textContent.trim(),
                     price: document.getElementById('listingpull-price').textContent.trim(),
@@ -805,17 +805,19 @@ def main():
         check("banner.title", "Banner asks the pricing/competitor-research hook question", banner["title"] == "Spying on top Etsy competitors before setting your price?", banner["title"])
         check("banner.desc", "Banner copy matches the brief verbatim", banner["desc"] == BANNER_DESC, banner["desc"])
         check("banner.badge", "Banner names ListingPull v2.0", "ListingPull v2.0" in banner["badge"] and "Seller research" in banner["badge"], banner["badge"])
-        check("banner.cta", "CTA label 'Get ListingPull Pro ($9.99)' → Gumroad, new tab, noopener sponsored",
-              banner["ctaText"] == "Get ListingPull Pro ($9.99)" and banner["href"] == GUMROAD_URL and banner["target"] == "_blank" and banner["rel"] == "noopener sponsored", f"{banner['ctaText']} | {banner['href']} | {banner['rel']}")
+        check("banner.cta", "CTA label 'Get ListingPull Pro ($9.99)' → Gumroad(?utm_source=etsy-profit-calculator), new tab, noopener sponsored, click ID",
+              banner["ctaText"] == "Get ListingPull Pro ($9.99)" and banner["href"] == GUMROAD_URL and banner["target"] == "_blank" and banner["rel"] == "noopener sponsored"
+              and banner.get("click") == "cta:etsy-profit-calculator:gumroad", f"{banner['ctaText']} | {banner['href']} | {banner['rel']} | {banner.get('click')}")
         check("banner.price", "Price stamp shows $9.99 once", banner["price"] == "$9.99 once", banner["price"])
         check("banner.chips", "Feature chips list the 5 claims", banner["chips"] == ["13 hidden SEO tags", "MP4 videos", "HD photos", "1–3★ review pain-points", "Excel (.xlsx)"], banner["chips"])
         cfg_lp = page.evaluate("() => (window.ETSY_CALC_CONFIG || {}).listingPull || {}")
         check("banner.cws.config", "config.js listingPull.cws.live is true with the published CWS URL",
               (cfg_lp.get("cws") or {}).get("live") is True and (cfg_lp.get("cws") or {}).get("url") == CWS_URL, cfg_lp.get("cws"))
-        cws_live = page.evaluate("""() => { const a = document.getElementById('listingpull-cws-link'); return a ? {href: a.href, text: a.textContent.trim(), target: a.target, rel: a.rel} : null; }""")
+        cws_live = page.evaluate("""() => { const a = document.getElementById('listingpull-cws-link'); return a ? {href: a.href, text: a.textContent.trim(), target: a.target, rel: a.rel, click: a.getAttribute('data-goatcounter-click')} : null; }""")
         check("banner.cws.live", "Chrome Web Store note renders the live Seoul Local Lab listing link (no 'in review' text)",
               cws_live is not None and cws_live["href"] == CWS_URL and "Seoul Local Lab" in cws_live["text"]
               and cws_live["target"] == "_blank" and "noopener" in cws_live["rel"]
+              and cws_live.get("click") == "cta:etsy-profit-calculator:cws"
               and "in review" not in banner["cws"] and "Also on the Chrome Web Store" in banner["cws"], cws_live)
         check("banner.note", "Note states one-time payment, lifetime license, local processing", "One-time payment" in banner["note"] and "Lifetime license" in banner["note"], banner["note"])
 

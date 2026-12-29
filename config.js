@@ -31,13 +31,13 @@ window.ETSY_CALC_CONFIG = {
     priceNote: 'once',
     chips: ['13 hidden SEO tags', 'MP4 videos', 'HD photos', '1–3★ review pain-points', 'Excel (.xlsx)'],
     ctaLabel: 'Get ListingPull Pro ($9.99)',
-    url: 'https://standby76.gumroad.com/l/listingpull-pro',
+    url: 'https://standby76.gumroad.com/l/listingpull-pro?utm_source=etsy-profit-calculator',
     note: 'One-time payment · Lifetime license · Works on Etsy & Shopify listings · 100% local in your browser',
     /* Seoul Local Lab Chrome Web Store listing — approved & published (live since 2026-12-28) */
     cws: {
       live: true,
       name: 'Seoul Local Lab · ListingPull on the Chrome Web Store',
-      url: 'https://chromewebstore.google.com/detail/jgbldlbfefhgninaphkdkghalpfinbem',
+      url: 'https://chromewebstore.google.com/detail/jgbldlbfefhgninaphkdkghalpfinbem?utm_source=etsy-profit-calculator',
       pendingText: 'Chrome Web Store listing (Seoul Local Lab) is in review — the link will appear here as soon as it goes live.'
     }
   }
